@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+  document.documentElement.dataset.theme = localStorage.getItem("theme") ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,29 +33,27 @@
   </aside>
 
   <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+  <header class="page-head">
+    <button id="theme" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"></span></button>
+    <p class="eyebrow">Production</p>
+    <h1>All work</h1>
+    <p class="subtitle" id="subtitle"></p>
+  </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+  <section class="summary" id="summary"></section>
+  <div class="filters">
+  <div class="filter-row">
+    <input id="search" type="search" placeholder="Search title, ID, brand, owner">
+    <select id="owner" aria-label="Filter by owner"></select>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+  <div id="list"></div>
+
+  <footer class="states">
+    View: <a href="?">Normal</a> · <a href="?state=empty">Empty</a> · <a href="?state=overload">5× data</a>
+  </footer>
+</main>
 
   <script type="module" src="app.js"></script>
 </body>
