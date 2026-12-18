@@ -1,58 +1,49 @@
-# Frontend assignment: "What do I do first?"
+# All work: redesign
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A redesign of the "All work" screen so late and blocked work is obvious in under 5 seconds.
 
-![The starting screen](docs/starting-screen.png)
+**Live:** <your-live-link>
+**Repo:** https://github.com/Mohityadav05/wyrd_lab_work_Assignment
 
-All names, clients and brands in this repo are made up.
+## The 3 questions (10 am)
+1. What is late or due today?
+2. What is blocked?
+3. What is waiting on the client, and what is mine to do?
 
-## Your task
+## How the design answers them
+| Question | Answer in under 5 seconds |
+|---|---|
+| 1 | **Late** and **Due today** summary cards, plus red "Nd late" labels and a red left edge on late rows |
+| 2 | **Blocked** card and a Blocked group pinned at the top |
+| 3 | **Client review** card and a "Waiting on client" group; the **owner dropdown** shows one person's work |
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+## What I removed, grouped and moved, and why
+- **Removed:** the 9-column table. Every column had the same weight, which hid the urgent work.
+- **Moved (not dropped):** ID, Type, Priority and exact Due date now sit in an expandable row detail. All information is still there.
+- **Grouped:** Blocked, Late, Due today, Waiting on client, Coming up, Done (collapsed). Each item appears in the first matching group, so nothing is shown twice.
+- **Reordered:** by group urgency, then due date, then priority.
+- **Added:** summary cards that act as filters, relative due labels ("3d late", "Today"), client chips, an owner dropdown with full names on hover, and search.
+- **Why:** at 10 am the person is scanning for risk, not browsing a list. Late and blocked work is loud and everything else is quiet. "Waiting on client" is its own group because that work is late for a different reason than team delays.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## States
+- Normal: `/`
+- Empty: `/?state=empty`
+- Overloaded (5x data): `/?state=overload`. Each group shows 15 rows with a "Show N more" button.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## Data notes
+- No fields added to the data.
+- "Late" means due before `today` in the data (2026-11-20) and not done.
+- Done items are collapsed by default.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Responsive and themes
+- Laptop: sidebar plus a row layout. Phone: stacked row layout, a scrollable client chip row, and larger tap targets.
+- Light and dark themes with a toggle. The default follows the system setting, and the choice is saved.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## How I used AI
+<Write this yourself. Be specific and honest.> For example: I used Claude to talk through the layout and to draft the JavaScript and CSS. I decided the 3 questions, tested it in the browser and on my phone, fixed the issues I found, and made the final design decisions.
 
-**AI tools are allowed.** Add a short note on how you used them.
-
-## Run it
-
-No install needed. From this folder:
-
+## Run locally
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npx serve .
 ```
-
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
-
-## The data
-
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+Open http://localhost:3000
